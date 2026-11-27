@@ -2,7 +2,7 @@
   "name": "blyx-backorder-fill",
   "displayName": "Backorder Fill for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Release a backordered line only after cumulative inbound receipts satisfy its shortage.",
   "license": "MIT",
   "engines": {

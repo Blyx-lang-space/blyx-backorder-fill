@@ -2,7 +2,9 @@
 
 Release a backordered line only after cumulative inbound receipts satisfy its shortage.
 
-Commerce and fulfillment · framework · 0.1.1
+Commerce and fulfillment · framework · 0.1.2
+
+Framework bird: Southern cassowary.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- shortage 9 receive 3 receive 8 ship 0
 ## Try the published project
 
 ```sh
-nest demo backorder_fill@0.1.1
+nest demo backorder_fill@0.1.2
 blyxc native-run backorder_fill-demo/main.blyx
 ```
 
-Install with `nest add backorder_fill@0.1.1` and import `vendor::backorder_fill::backorder_fill`.
+Install with `nest add backorder_fill@0.1.2` and import `vendor::backorder_fill::backorder_fill`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

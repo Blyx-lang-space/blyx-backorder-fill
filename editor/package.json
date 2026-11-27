@@ -1,0 +1,28 @@
+{
+  "name": "blyx-backorder-fill",
+  "displayName": "Backorder Fill for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Release a backordered line only after cumulative inbound receipts satisfy its shortage.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/backorder_fill.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-backorder-fill.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

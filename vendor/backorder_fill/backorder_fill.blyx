@@ -1,0 +1,63 @@
+// Release a backordered line only after cumulative inbound receipts satisfy its shortage.
+use std::cli;
+
+pub fn backorder_fill_start() -> vector { [0, 0, 0] }
+
+pub fn backorder_fill_step(snapshot: vector, event: str, value: f64) -> vector {
+    if len(snapshot) != 3 { return []; }
+    let phase = at(snapshot, 0);
+    let saved = at(snapshot, 1);
+    let previous = at(snapshot, 2);
+    if !(phase >= 0.0 && phase < 4.0 && phase % 1.0 == 0.0 && previous >= 0.0 && previous < 6.0 && previous % 1.0 == 0.0 && saved >= 0.0 && saved <= 9007199254740991.0 && saved % 1.0 == 0.0) { return []; }
+    if !(value >= 0.0 && value <= 1000000000.0 && value % 1.0 == 0.0) { return [phase, saved, 0]; }
+    // idle
+    if phase == 0.0 {
+        if event == "shortage" && value>0.0 {
+            return [1, value, 1]; // notify_wait
+        }
+    }
+    // waiting
+    if phase == 1.0 {
+        if event == "receive" && value>0.0 && value<saved {
+            return [1, saved-value, 2]; // reduce_shortage
+        }
+        if event == "receive" && value>=saved {
+            return [2, 0.0, 3]; // allocate_line
+        }
+        if event == "cancel" {
+            return [3, saved, 5]; // cancel_line
+        }
+    }
+    // ready
+    if phase == 2.0 {
+        if event == "ship" {
+            return [3, 0.0, 4]; // dispatch
+        }
+    }
+    [phase, saved, 0]
+}
+
+pub fn backorder_fill_command(snapshot: vector) -> str {
+    if len(snapshot) != 3 { return "invalid"; }
+    let action = at(snapshot, 2);
+    if action == 0.0 { return "reject"; }
+    if action == 1.0 { return "notify_wait"; }
+    if action == 2.0 { return "reduce_shortage"; }
+    if action == 3.0 { return "allocate_line"; }
+    if action == 4.0 { return "dispatch"; }
+    if action == 5.0 { return "cancel_line"; }
+    "invalid"
+}
+
+// Stop at the first rejected event. No host effects run during replay.
+pub fn backorder_fill_replay(events: arglist, values: vector) -> vector {
+    if args_len(events) != len(values) { return []; }
+    let mut state = backorder_fill_start();
+    let mut i = 0;
+    while i < len(values) {
+        state = backorder_fill_step(state, args_at(events, i), at(values, i));
+        if at(state, 2) == 0.0 { return []; }
+        i += 1;
+    }
+    state
+}

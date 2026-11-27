@@ -1,0 +1,27 @@
+{
+  "backorder_fill_start": {
+    "prefix": "backorder_fill_start",
+    "body": "backorder_fill_start()",
+    "description": "Backorder Fill \u00b7 Release a backordered line only after cumulative inbound receipts satisfy its shortage."
+  },
+  "backorder_fill_step": {
+    "prefix": "backorder_fill_step",
+    "body": "backorder_fill_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Backorder Fill \u00b7 Release a backordered line only after cumulative inbound receipts satisfy its shortage."
+  },
+  "backorder_fill_command": {
+    "prefix": "backorder_fill_command",
+    "body": "backorder_fill_command(${1:snapshot})",
+    "description": "Backorder Fill \u00b7 Release a backordered line only after cumulative inbound receipts satisfy its shortage."
+  },
+  "backorder_fill_replay": {
+    "prefix": "backorder_fill_replay",
+    "body": "backorder_fill_replay(${1:events}, ${2:values})",
+    "description": "Backorder Fill \u00b7 Release a backordered line only after cumulative inbound receipts satisfy its shortage."
+  },
+  "Import backorder_fill": {
+    "prefix": "use_backorder_fill",
+    "body": "use vendor::backorder_fill::backorder_fill;",
+    "description": "Import the installed Backorder Fill module"
+  }
+}

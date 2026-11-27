@@ -1,0 +1,33 @@
+use std::cli;
+use vendor::backorder_fill::backorder_fill;
+
+fn main() {
+    let mut state = backorder_fill_start();
+    state = backorder_fill_step(state, "shortage", 9.0);
+    println!(backorder_fill_command(state));
+    state = backorder_fill_step(state, "receive", 3.0);
+    println!(backorder_fill_command(state));
+    state = backorder_fill_step(state, "receive", 8.0);
+    println!(backorder_fill_command(state));
+    state = backorder_fill_step(state, "ship", 0.0);
+    println!(backorder_fill_command(state));
+    println!(len(backorder_fill_step([], "bad", 0.0)));
+    println!(backorder_fill_command(backorder_fill_step(backorder_fill_start(), "unrecognized", 0.0)));
+    println!(len(backorder_fill_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "shortage");
+    events = args_push(events, "receive");
+    events = args_push(events, "receive");
+    events = args_push(events, "ship");
+    println!(backorder_fill_command(backorder_fill_replay(events, [9, 3, 8, 0])));
+    let branch_0 = backorder_fill_step([0, 0, 0], "shortage", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && backorder_fill_command(branch_0) == "notify_wait");
+    let branch_1 = backorder_fill_step([1, 2, 0], "receive", 1.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && backorder_fill_command(branch_1) == "reduce_shortage");
+    let branch_2 = backorder_fill_step([1, 0, 0], "receive", 0.0);
+    println!(at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && backorder_fill_command(branch_2) == "allocate_line");
+    let branch_3 = backorder_fill_step([2, 0, 0], "ship", 0.0);
+    println!(at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && backorder_fill_command(branch_3) == "dispatch");
+    let branch_4 = backorder_fill_step([1, 0, 0], "cancel", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && backorder_fill_command(branch_4) == "cancel_line");
+}

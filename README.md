@@ -8,6 +8,9 @@ Commerce and fulfillment · framework · 0.1.2
 
 Framework bird: Southern cassowary.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-backorder-fill](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-backorder-fill.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-backorder-fill)
+
 ## Drive the workflow
 
 Start with `backorder_fill_start()`. For each event call `backorder_fill_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `backorder_fill_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.

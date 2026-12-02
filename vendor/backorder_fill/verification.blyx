@@ -1,0 +1,53 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use backorder_fill;
+
+pub fn backorder_fill_verify_install() -> i64 {
+    let mut state = backorder_fill_start();
+    state = backorder_fill_step(state, "shortage", 9.0);
+    if (backorder_fill_command(state)) != "notify_wait" { return 1; }
+    state = backorder_fill_step(state, "receive", 3.0);
+    if (backorder_fill_command(state)) != "reduce_shortage" { return 2; }
+    state = backorder_fill_step(state, "receive", 8.0);
+    if (backorder_fill_command(state)) != "allocate_line" { return 3; }
+    state = backorder_fill_step(state, "ship", 0.0);
+    if (backorder_fill_command(state)) != "dispatch" { return 4; }
+    if (len(backorder_fill_step([], "bad", 0.0))) != 0 { return 5; }
+    if (backorder_fill_command(backorder_fill_step(backorder_fill_start(), "unrecognized", 0.0))) != "reject" { return 6; }
+    if (len(backorder_fill_replay(args_new(), [1]))) != 0 { return 7; }
+    let mut events = args_new();
+    events = args_push(events, "shortage");
+    events = args_push(events, "receive");
+    events = args_push(events, "receive");
+    events = args_push(events, "ship");
+    if (backorder_fill_command(backorder_fill_replay(events, [9, 3, 8, 0]))) != "dispatch" { return 8; }
+    let branch_0 = backorder_fill_step([0, 0, 0], "shortage", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && backorder_fill_command(branch_0) == "notify_wait") != true { return 9; }
+    let branch_1 = backorder_fill_step([1, 2, 0], "receive", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && backorder_fill_command(branch_1) == "reduce_shortage") != true { return 10; }
+    let branch_2 = backorder_fill_step([1, 0, 0], "receive", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && backorder_fill_command(branch_2) == "allocate_line") != true { return 11; }
+    let branch_3 = backorder_fill_step([2, 0, 0], "ship", 0.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && backorder_fill_command(branch_3) == "dispatch") != true { return 12; }
+    let branch_4 = backorder_fill_step([1, 0, 0], "cancel", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && backorder_fill_command(branch_4) == "cancel_line") != true { return 13; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn backorder_fill_check_name(code: i64) -> str {
+    if code == 1 { return "shortage 9.0: notify_wait"; }
+    if code == 2 { return "receive 3.0: reduce_shortage"; }
+    if code == 3 { return "receive 8.0: allocate_line"; }
+    if code == 4 { return "ship 0.0: dispatch"; }
+    if code == 5 { return "len(backorder_fill_step([], \"bad\", 0.0))"; }
+    if code == 6 { return "backorder_fill_command(backorder_fill_step(backorder_fill_start(), \"unrecognized\", 0.0))"; }
+    if code == 7 { return "len(backorder_fill_replay(args_new(), [1]))"; }
+    if code == 8 { return "backorder_fill_command(backorder_fill_replay(events, [9, 3, 8, 0]))"; }
+    if code == 9 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && backorder_fill_command(branch_0) == \"notify_wait\""; }
+    if code == 10 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && backorder_fill_command(branch_1) == \"reduce_shortage\""; }
+    if code == 11 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && backorder_fill_command(branch_2) == \"allocate_line\""; }
+    if code == 12 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && backorder_fill_command(branch_3) == \"dispatch\""; }
+    if code == 13 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && backorder_fill_command(branch_4) == \"cancel_line\""; }
+    ""
+}

@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = backorder_fill_verify_install();
+    if failed != 0 {
+        stderr_line("backorder_fill: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(backorder_fill_check_name(failed));
+        process_exit(1);
+    }
+    println!("backorder_fill: installation checks passed");
+}

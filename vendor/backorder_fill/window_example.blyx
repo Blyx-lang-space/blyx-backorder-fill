@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use backorder_fill;
+
+fn main() {
+    let initial = backorder_fill_cursor();
+    let first = backorder_fill_replay_window(initial, 0, args_push(args_new(), "shortage"), [9.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_new(), "shortage"), "receive"), "receive"), "ship");
+    let values = [9.0, 3.0, 8.0, 0.0];
+    let finished = backorder_fill_replay_window(first, 0, remaining, values);
+    let repeated = backorder_fill_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(backorder_fill_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
